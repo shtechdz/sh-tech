@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SH-TECH – Services Réseaux, Sécurité &amp; IT en Algérie</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eaf0f7;--card:#ffffff;--ink:#0f1c2e;--muted:#5a6b7e;--line:#d8e1ec;--brand:#1553b3;--cyan:#22b8e6;--accent:#f5b83d;--ok:#157a47;--okbg:#e4f5ec;
+box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08111c;--card:#111d2b;--ink:#e8eef5;--muted:#9db0c4;--line:#243649;--brand:#6aa5ec;--ok:#6fd49a;--okbg:#122a1d}}
+:root[data-theme="dark"]{--bg:#08111c;--card:#111d2b;--ink:#e8eef5;--muted:#9db0c4;--line:#243649;--brand:#6aa5ec;--ok:#6fd49a;--okbg:#122a1d}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.hero{background:linear-gradient(160deg,#071a33 0%,#0c3a7a 60%,#1553b3 100%);color:#fff;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(#000,transparent)}
+.hero>*{position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
+.brand{font-weight:700;font-size:1.2rem;letter-spacing:.03em}
+.brand i{font-style:normal;background:#fff;color:#0c3a7a;border-radius:.5rem;padding:.15rem .5rem;margin-right:.5rem;box-shadow:0 0 0 3px var(--accent)}
+nav a{color:#c9dcf5;text-decoration:none;margin-left:1.2rem;font-weight:500}
+nav a:hover{color:#fff}
+.heroin{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;padding-top:2.5rem;padding-bottom:4.5rem}
+.heroin h1{font-size:clamp(2.2rem,5.5vw,3.5rem);line-height:1.08;margin:0 0 1rem;letter-spacing:-.02em}
+.heroin h1 em{font-style:normal;color:var(--accent)}
+.heroin p{color:#c9dcf5;max-width:34rem;margin:0 0 1.6rem}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:.6rem;font-weight:700;text-decoration:none;background:var(--accent);color:#1a1300;margin:0 .6rem .6rem 0}
+.btn.alt{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+.art{width:100%;height:auto;max-width:26rem;justify-self:center}
+section{padding:3.5rem 0}
+h2{font-size:1.8rem;margin:0 0 .4rem;letter-spacing:-.01em}
+.kick{color:var(--brand);text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;font-weight:700;margin:0 0 .5rem}
+.lead{color:var(--muted);margin:0 0 2rem;max-width:38rem}
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.4rem;box-shadow:0 6px 18px rgba(10,30,60,.06);border-top:4px solid var(--cyan)}
+.ico{width:3rem;height:3rem;border-radius:.9rem;background:linear-gradient(135deg,#1553b3,#22b8e6);color:#fff;display:grid;place-items:center;margin-bottom:.8rem}
+.ico svg{width:1.6rem;height:1.6rem}
+.sv h3{margin:0;font-size:1.15rem}
+.en{margin:.1rem 0 .8rem;color:var(--muted);font-size:.9rem}
+.sv ul{margin:0;padding-left:1.1rem;color:var(--ink);font-size:.97rem}
+.sv li{margin-bottom:.3rem}
+.band{background:linear-gradient(160deg,#071a33,#0c3a7a);color:#fff}
+.band .kick{color:var(--accent)}
+.why{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.why li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:.8rem;padding:1rem 1.1rem 1rem 2.8rem;position:relative}
+.why li::before{content:"";position:absolute;left:1rem;top:1.15rem;width:1.1rem;height:.6rem;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
+.contact{display:grid;gap:1.2rem;grid-template-columns:1fr 1fr}
+.box{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.4rem;box-shadow:0 6px 18px rgba(10,30,60,.06)}
+.box p{margin:.3rem 0}
+.box a{color:var(--brand)}
+.icons{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem .5rem;margin-top:1rem}
+.icons a{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:500}
+.tile{width:3.4rem;height:3.4rem;border-radius:1rem;display:grid;place-items:center;color:#fff}
+.tile svg{width:1.7rem;height:1.7rem}
+.wa{background:#25d366}.tg{background:#229ed9}.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#7b3fe4)}.ph{background:#1553b3}.ml{background:#475569}
+.legal{background:var(--okbg);border-color:var(--ok);display:flex;gap:.9rem;align-items:flex-start}
+.legal>svg{width:2.4rem;height:2.4rem;flex:none;color:var(--ok)}
+.legal b{color:var(--ok);font-size:1.1rem}
+.legal .id{font-weight:700;letter-spacing:.03em;word-break:break-all}
+.legal a{color:var(--ok);font-weight:700}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+footer{padding:1.8rem 0 2.5rem;color:var(--muted);font-size:.92rem;text-align:center}
+@media (max-width:760px){.heroin,.contact{grid-template-columns:1fr}nav a{margin:0 1rem 0 0}.heroin{padding-top:1.5rem}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap bar"><span class="brand"><i>SH</i>SH-TECH</span><nav><a href="#services">Services</a><a href="#pourquoi">Pourquoi SH-TECH</a><a href="#contact">Contact</a></nav></div>
+  <div class="wrap heroin">
+    <div>
+      <h1>Connect. <em>Secure.</em> Maintain.</h1>
+      <p>Services techniques professionnels pour entreprises et particuliers partout en Algérie. Réseaux, sécurité, vidéosurveillance et support IT par Habib Salhi, ingénieur réseaux &amp; sécurité indépendant.</p>
+      <a class="btn" href="https://wa.me/213797539054">Devis gratuit</a><a class="btn alt" href="#services">Nos services</a>
+    </div>
+    <svg class="art" viewBox="0 0 360 280" role="img" aria-label="Illustration réseau : routeur central relié à un ordinateur, une caméra, un serveur et un bouclier de sécurité">
+<g stroke="#22b8e6" stroke-width="2" stroke-dasharray="5 5" fill="none"><path d="M180 140 60 60M180 140 300 60M180 140 60 220M180 140 300 220"/></g>
+<rect x="148" y="118" width="64" height="44" rx="9" fill="#22b8e6"/><circle cx="165" cy="140" r="4" fill="#07264d"/><circle cx="180" cy="140" r="4" fill="#07264d"/><circle cx="195" cy="140" r="4" fill="#f5b83d"/>
+<g stroke="#fff" stroke-width="2" fill="rgba(255,255,255,.12)"><rect x="33" y="40" width="54" height="34" rx="4"/><path d="M24 82h72" fill="none"/>
+<rect x="274" y="44" width="38" height="24" rx="5"/><path d="M293 68v12M283 80h20" fill="none"/>
+<rect x="34" y="190" width="52" height="14" rx="3"/><rect x="34" y="208" width="52" height="14" rx="3"/><rect x="34" y="226" width="52" height="14" rx="3"/></g>
+<circle cx="293" cy="56" r="6" fill="#22b8e6"/><circle cx="76" cy="197" r="2.5" fill="#f5b83d"/><circle cx="76" cy="215" r="2.5" fill="#25d366"/><circle cx="76" cy="233" r="2.5" fill="#25d366"/>
+<path d="M300 192l-26 10v22c0 14 11 24 26 30 15-6 26-16 26-30v-22z" fill="#f5b83d"/><path d="m289 226 8 8 15-16" stroke="#07264d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+  </div>
+</header>
+
+<main>
+<section id="services"><div class="wrap">
+  <p class="kick">Nos services | Our services</p>
+  <h2>Ce que je fais pour vous</h2>
+  <p class="lead">Six domaines d’intervention, de l’installation au support quotidien.</p>
+  <div class="grid"><article class="sv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6 17M12 11.5 18 17"/></svg></div><h3>Solutions Réseaux</h3><p class="en">Networking Solutions</p><ul><li>Installation et configuration LAN/WAN</li><li>Routing, Switching et VLAN</li><li>Configuration Wi‑Fi et connectivité</li><li>Network troubleshooting and diagnostics</li></ul></article><article class="sv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H3z"/><path d="m16 11 5-2.5v7L16 14"/></svg></div><h3>Sécurité &amp; Vidéosurveillance</h3><p class="en">Security &amp; CCTV</p><ul><li>Installation de caméras IP</li><li>Configuration des systèmes de surveillance</li><li>Access control solutions</li></ul></article><article class="sv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg></div><h3>Support Informatique</h3><p class="en">IT Support</p><ul><li>Assistance technique</li><li>Diagnostic et résolution des incidents</li><li>IT infrastructure support</li></ul></article><article class="sv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></div><h3>Installation &amp; Maintenance</h3><p class="en">Installation &amp; Maintenance</p><ul><li>Installation et configuration des équipements</li><li>Testing and commissioning</li><li>Maintenance préventive et corrective</li></ul></article><article class="sv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m7 11 3-3 3 3 4-4M9 20h6M12 16v4"/></svg></div><h3>Supervision Réseau</h3><p class="en">Network Monitoring</p><ul><li>Supervision des équipements réseau</li><li>Performance monitoring and analysis</li><li>Incident detection and troubleshooting</li></ul></article><article class="sv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12v9M8 21h8"/><circle cx="12" cy="10" r="2"/><path d="M7.5 5.5a6.4 6.4 0 0 0 0 9M16.5 5.5a6.4 6.4 0 0 1 0 9"/></svg></div><h3>Télécommunications &amp; Infrastructure</h3><p class="en">Telecom &amp; Infrastructure</p><ul><li>Support technique en infrastructure télécom</li><li>Connectivity solutions</li><li>Telecom infrastructure troubleshooting</li></ul></article></div>
+</div></section>
+
+<section id="pourquoi" class="band"><div class="wrap">
+  <p class="kick">Pourquoi SH-TECH ? | Why SH-TECH?</p>
+  <h2>Un travail sérieux, de A à Z</h2>
+  <p class="lead" style="color:#c9dcf5">Ce que vous obtenez en travaillant avec moi.</p>
+  <ul class="why"><li>Professional technical expertise</li><li>Solutions adapted to customer requirements</li><li>Installation, configuration and validation</li><li>Technical support and maintenance</li><li>Services across Algeria</li></ul>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <p class="kick">Contact</p>
+  <h2>Parlons de votre projet</h2>
+  <p class="lead">Écrivez-moi et je vous réponds avec un devis clair.</p>
+  <div class="contact">
+    <div class="box">
+      <p><strong>Habib Salhi</strong> · SH-TECH</p>
+      <p>Tél / WhatsApp / Telegram : <a href="tel:+213797539054">+213 797 539 054</a></p>
+      <p>E-mail : <a href="mailto:s.h.techdz@gmail.com">s.h.techdz@gmail.com</a></p>
+      <p>Zone : toute l’Algérie</p>
+      <div class="icons"><a href="https://wa.me/213797539054"><span class="tile wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 8.5c.5 2.5 2.5 4.5 5 5l1.2-1.2-2-1-.8.8c-.8-.4-1.6-1.2-2-2l.8-.8-1-2z"/></svg></span>WhatsApp</a><a href="https://t.me/shtechdz"><span class="tile tg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 2.5 11l6 2.2 2.3 6.3 3-4 5 3.5z"/><path d="M8.5 13.2 21.5 3.5"/></svg></span>Telegram</a><a href="https://www.facebook.com/shtechdz/"><span class="tile fb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.8c0-.5.2-.8.5-.8z"/></svg></span>Facebook</a><a href="https://www.instagram.com/s.h.techdz/"><span class="tile ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span>Instagram</a><a href="tel:+213797539054"><span class="tile ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>Appeler</a><a href="mailto:s.h.techdz@gmail.com"><span class="tile ml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>E-mail</a></div>
+    </div>
+    <div class="box legal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+      <div>
+        <b>Auto‑entrepreneur</b>
+        <p class="id">N° 108907040087524658</p>
+        <p>Activité déclarée et légale. Documents officiels fournis sur demande.<br>Registered business · Documents available on request.</p>
+        <p><a href="https://anae.dz/id/YrE7s7VuCdYnu4turRuF">Vérifier sur le site ANAE →</a></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 SH-TECH · Habib Salhi · Réseaux, Sécurité &amp; IT en Algérie</div></footer>
+</body>
+</html>
