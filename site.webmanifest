@@ -1,0 +1,16 @@
+{
+ "name": "SH-TECH – Network & IT Services",
+ "short_name": "SH-TECH",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#071a33",
+ "theme_color": "#071a33",
+ "icons": [
+  {
+   "src": "apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

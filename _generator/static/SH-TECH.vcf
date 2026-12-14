@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Salhi;Habib;;;
+FN:Habib Salhi - SH-TECH
+ORG:SH-TECH
+TITLE:Ingénieur Réseaux & Sécurité
+TEL;TYPE=CELL,VOICE:+213797539054
+EMAIL;TYPE=INTERNET,WORK:s.h.techdz@gmail.com
+URL:https://shtechdz.github.io/sh-tech/
+ADR;TYPE=WORK:;;;;;;Algérie
+X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/shtechdz/
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/s.h.techdz/
+X-SOCIALPROFILE;TYPE=telegram:https://t.me/shtechdz
+NOTE:SH-TECH Network & IT Services - Réseaux\, Sécurité & CCTV\, Support IT\, Installation & Maintenance\, Supervision\, Télécoms. Partout en Algérie.
+END:VCARD

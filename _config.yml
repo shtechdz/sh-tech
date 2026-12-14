@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) settings: publish the site as-is.
+# Folders starting with "_" (like _generator) and these files are not published.
+exclude:
+  - README.md
+  - .github

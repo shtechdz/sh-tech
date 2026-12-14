@@ -1,0 +1,188 @@
+{% macro head(title, desc, ld=[], redirect=False) -%}
+<!DOCTYPE html>
+<html lang="{{ L.code }}" dir="{{ L.dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className+=' js';setTimeout(function(){if(!window.SHT)document.documentElement.classList.remove('js')},2500);{% if redirect %}
+try{var p=localStorage.getItem('sht-lang');if((p==='en'||p==='ar')&&location.search.indexOf('lang=fr')<0)location.replace(p+'/'+location.search+location.hash)}catch(e){}{% endif %}</script>
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+<meta name="author" content="Habib Salhi">
+<meta name="theme-color" content="#071a33">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="{{ canonical }}">
+{% for a in alternates %}<link rel="alternate" hreflang="{{ a.code }}" href="{{ a.url }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ alternates[0].url }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{ L.locale }}">
+<meta property="og:site_name" content="SH-TECH">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ C.BASE_URL }}og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SH-TECH – Network &amp; IT Services · Connect. Secure. Maintain.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="{{ root }}assets/favicon.png">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+<link rel="manifest" href="{{ root }}site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ L.fonts }}&display=swap">
+<link rel="stylesheet" href="{{ root }}assets/style.css?v={{ ver }}">
+{% for block in ld %}<script type="application/ld+json">
+{{ block|tojson(indent=1) }}
+</script>
+{% endfor %}</head>
+{%- endmacro %}
+
+{% macro langswitch() -%}
+<nav class="lang" aria-label="{{ L.lang_label }}">{% for a in alternates %}<a href="{{ a.href }}" hreflang="{{ a.code }}" lang="{{ a.code }}"{% if a.code == L.code %} aria-current="page"{% endif %}>{{ a.short }}</a>{% endfor %}</nav>
+{%- endmacro %}
+
+{% macro phone() %}<span class="ltr">{{ C.PHONE_DISPLAY }}</span>{% endmacro %}
+
+{% macro lines(with_zone=False) -%}
+<div class="lines">
+  <a class="line" href="tel:{{ C.PHONE_INTL }}"><span class="i">{{ icon('ph','2')|safe }}</span><span><small>{{ L.phone_label }}</small><b>{{ phone() }}</b></span></a>
+  <a class="line" href="mailto:{{ C.EMAIL }}?subject={{ L.mail_subject|urlencode }}"><span class="i">{{ icon('ml','2')|safe }}</span><span><small>{{ L.email_label }}</small><b class="ltr">{{ C.EMAIL }}</b></span></a>
+  {% if with_zone %}<div class="line"><span class="i">{{ icon('pin','2')|safe }}</span><span><small>{{ L.zone_label }}</small><b>{{ L.algeria }}</b></span></div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro tiles() -%}
+<div class="icons">
+  <a href="https://wa.me/{{ C.PHONE }}" target="_blank" rel="noopener"><span class="tile t-wa">{{ icon('wa','2')|safe }}</span>{{ L.tiles.wa }}</a>
+  <a href="{{ C.TELEGRAM }}" target="_blank" rel="noopener"><span class="tile t-tg">{{ icon('tg','2')|safe }}</span>{{ L.tiles.tg }}</a>
+  <a href="{{ C.FACEBOOK }}" target="_blank" rel="noopener"><span class="tile t-fb">{{ icon('fb','2')|safe }}</span>{{ L.tiles.fb }}</a>
+  <a href="{{ C.INSTAGRAM }}" target="_blank" rel="noopener"><span class="tile t-ig">{{ icon('ig','2')|safe }}</span>{{ L.tiles.ig }}</a>
+  <a href="tel:{{ C.PHONE_INTL }}"><span class="tile t-ph">{{ icon('ph','2')|safe }}</span>{{ L.tiles.ph }}</a>
+  <a href="mailto:{{ C.EMAIL }}?subject={{ L.mail_subject|urlencode }}"><span class="tile t-ml">{{ icon('ml','2')|safe }}</span>{{ L.tiles.ml }}</a>
+</div>
+{%- endmacro %}
+
+{% macro save_contact() -%}
+<a class="ghost" href="{{ root }}SH-TECH.vcf" download="SH-TECH.vcf">{{ icon('user_add','2')|safe }}{{ L.save_contact }}</a>
+{%- endmacro %}
+
+{% macro legal(cls='card') -%}
+<div class="{{ cls }} legal" id="legal">
+  {{ icon('shield','2')|safe }}
+  <div>
+    <b>{{ L.legal_title }}</b>
+    <p class="id">{{ L.no }} <span class="ltr">{{ C.AE_ID }}</span> <button class="copy" type="button" data-copy="{{ C.AE_ID }}">{{ L.copy_btn }}</button></p>
+    <p>{{ L.legal_text }}</p>
+    <p class="alt"><bdi lang="{{ 'en' if L.code == 'fr' else 'fr' }}">{{ L.legal_alt }}</bdi></p>
+    <p><a href="{{ C.ANAE }}" target="_blank" rel="noopener">{{ L.legal_verify }} {{ L.arr }}</a></p>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro form(pre='', long=True) -%}
+<ol class="how">{% for h in L.how %}<li><b>{{ loop.index }}</b>{{ h }}</li>{% endfor %}</ol>
+<form id="rq" novalidate data-pre="{{ pre }}" data-intro="{{ L.wa_intro }}" data-svc="{{ L.wa_svc }}" data-name="{{ L.wa_name }}" data-city="{{ L.wa_city }}" data-need="{{ L.wa_need }}" data-sep="{{ L.wa_sep }}">
+  <fieldset class="chips">
+    <legend class="lbl">{{ L.svc_legend }}</legend>
+    {% for k in C.KEYS %}<label><input type="checkbox" name="s" data-k="{{ k }}" value="{{ L.chips[k] }}"><span>{{ L.chips[k] }}</span></label>
+    {% endfor %}
+  </fieldset>
+  <div class="row">
+    <div><label class="lbl" for="rq-name">{{ L.name_label }}</label><input class="fld" id="rq-name" placeholder="{{ L.name_ph }}" autocomplete="name"></div>
+    <div><label class="lbl" for="rq-city">{{ L.city_label }}</label><input class="fld" id="rq-city" placeholder="{{ L.city_ph }}" autocomplete="address-level2"></div>
+  </div>
+  <label class="lbl" for="rq-note">{{ L.need_label }}</label>
+  <textarea class="fld" id="rq-note" rows="3" placeholder="{{ L.need_ph }}"></textarea>
+  <p class="warn" id="rq-warn" role="alert">{{ L.warn }}</p>
+  <button class="btn wa send" type="submit">{{ icon('wa','2.2')|safe }}{{ L.send_long if long else L.send }}</button>
+  <p class="hint">{{ L.hint }}</p>
+</form>
+{%- endmacro %}
+
+{% macro topbar(menu_prefix='') -%}
+<a class="skip" href="#main">{{ L.skip }}</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="SH-TECH – {{ L.home }}"><img src="{{ root }}assets/logo.jpg" alt="SH-TECH – Network &amp; IT Services" width="760" height="233"></a>
+    <nav class="menu" aria-label="Menu">
+      <a href="{{ menu_prefix }}#services">{{ L.nav.services }}</a>
+      <a href="#methode">{{ L.nav.method }}</a>
+      <a href="#devis">{{ L.nav.quote }}</a>
+      <a href="#astuces">{{ L.nav.tips }}</a>
+      <a href="#contact">{{ L.nav.contact }}</a>
+    </nav>
+    {{ langswitch() }}
+    <a class="btn" href="#devis">{{ L.free_quote }}</a>
+  </div>
+</header>
+{%- endmacro %}
+
+{% macro contact_section() -%}
+<section id="contact" class="tight-top"><div class="wrap">
+  <div class="head rv">
+    <p class="kick">{{ L.contact_kick }}</p>
+    <h2>{{ L.contact_h }}</h2>
+    <p class="lead">{{ L.contact_lead }}</p>
+  </div>
+  <div class="two">
+    <div class="box contact-tiles rv">
+      <p style="margin:0 0 .2rem"><strong style="font-size:1.15rem">{{ L.owner }}</strong></p>
+      <p style="margin:0 0 1.2rem;color:var(--muted)">SH-TECH · {{ L.role }}</p>
+      {{ tiles() }}
+      {{ save_contact() }}
+    </div>
+    {{ legal('box rv') }}
+  </div>
+</div></section>
+{%- endmacro %}
+
+{% macro quote_section(h, lead, pre='') -%}
+<section id="devis"><div class="wrap">
+  <div class="head rv">
+    <p class="kick">{{ L.quote_kick }}</p>
+    <h2>{{ h }}</h2>
+    <p class="lead">{{ lead }}</p>
+  </div>
+  <div class="two">
+    <div class="box rv">{{ form(pre) }}</div>
+    <div class="box direct rv">
+      <h3>{{ L.direct_h }}</h3>
+      {{ lines(True) }}
+      <p class="lbl" style="margin-top:0">{{ L.prep_h }}</p>
+      <p style="margin:0;color:var(--muted);font-size:.95rem">{{ L.prep_txt }}</p>
+    </div>
+  </div>
+</div></section>
+{%- endmacro %}
+
+{% macro footer() -%}
+<footer class="foot"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <img src="{{ root }}assets/logo.jpg" alt="SH-TECH" width="760" height="233" loading="lazy">
+      <p style="margin:0"><bdi lang="en">Connect. Secure. Maintain.</bdi><br>{{ L.foot_tag }}</p>
+    </div>
+    <div>
+      <h4>{{ L.foot_services }}</h4>
+      <ul>{% for k in C.KEYS %}<li><a href="{{ C.SLUGS[k] }}.html">{{ L.D[k].title }}</a></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h4>{{ L.foot_contact }}</h4>
+      <ul>
+        <li><a href="tel:{{ C.PHONE_INTL }}">{{ phone() }}</a></li>
+        <li><a href="mailto:{{ C.EMAIL }}" class="ltr">{{ C.EMAIL }}</a></li>
+        <li><a href="https://wa.me/{{ C.PHONE }}" target="_blank" rel="noopener">{{ L.tiles.wa }}</a> · <a href="{{ C.TELEGRAM }}" target="_blank" rel="noopener">{{ L.tiles.tg }}</a></li>
+        <li><a href="{{ C.FACEBOOK }}" target="_blank" rel="noopener">{{ L.tiles.fb }}</a> · <a href="{{ C.INSTAGRAM }}" target="_blank" rel="noopener">{{ L.tiles.ig }}</a></li>
+        <li><a href="index.html">{{ L.foot_card }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyr"><span>© <span class="yr">{{ C.YEAR }}</span> SH-TECH · {{ L.owner }}</span><span>{{ L.foot_ae }} <span class="ltr">{{ C.AE_ID }}</span></span></div>
+</div></footer>
+<a class="fab" id="fab" href="https://wa.me/{{ C.PHONE }}{% if fab_text %}?text={{ fab_text|urlencode }}{% endif %}" target="_blank" rel="noopener" aria-label="{{ L.d_wa }}">{{ icon('wa','2')|safe }}</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="{{ root }}assets/app.js?v={{ ver }}" defer></script>
+{%- endmacro %}
