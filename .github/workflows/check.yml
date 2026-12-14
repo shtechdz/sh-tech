@@ -1,0 +1,34 @@
+name: Check website
+
+# Runs on every push and pull request:
+#  1. rebuilds the site from _generator/ and fails if the committed pages are out of date
+#  2. checks links, anchors, ids, titles, JSON-LD and hreflang on every page
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "jinja2>=3.1,<4"
+      - name: Build
+        run: python3 _generator/build.py
+      - name: Committed pages match the generator
+        run: |
+          git add -A
+          if ! git diff --cached --quiet; then
+            echo "::error::The pages are out of date. Run 'python3 _generator/build.py' and commit the result."
+            git diff --cached --stat
+            exit 1
+          fi
+      - name: Site checks
+        run: python3 _generator/check.py

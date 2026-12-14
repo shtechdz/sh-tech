@@ -1,0 +1,89 @@
+{% import 'macros.html' as m with context %}{% set D = L.D[k] %}{{ m.head(D.title ~ ' – SH-TECH · ' ~ L.algeria, D.meta, ld) }}
+<body class="pg-site pg-domain" data-t-copied="{{ L.id_copied }}" data-t-link="{{ L.link_copied }}">
+{{ m.topbar('services.html') }}
+
+<div class="dhero">
+  <div class="wrap in">
+    <div>
+      <ol class="crumbs">
+        <li><a href="index.html">{{ L.home }}</a></li>
+        <li data-sep="{{ L.chev }}"><a href="services.html#services">{{ L.nav.services }}</a></li>
+        <li data-sep="{{ L.chev }}" aria-current="page">{{ D.title }}</li>
+      </ol>
+      <h1>{{ D.title }}</h1>
+      <p class="alt"><bdi lang="{{ 'en' if L.code == 'fr' else 'fr' }}">{{ D.alt }}</bdi></p>
+      <p class="sub">{{ D.intro }}</p>
+      <div class="ctas">
+        <a class="btn" href="#devis">{{ icon('doc','2.2')|safe }}{{ L.cta_quote }}</a>
+        <a class="btn wa" href="https://wa.me/{{ C.PHONE }}?text={{ (L.wa_direct ~ D.title)|urlencode }}" target="_blank" rel="noopener">{{ icon('wa','2.2')|safe }}{{ L.d_wa }}</a>
+      </div>
+      <ul class="trust">
+        <li><a href="#legal">{{ icon('shield','2.2')|safe }}{{ L.ae_badge }}</a></li>
+        <li>{{ icon('pin','2.2')|safe }}{{ L.algeria }}</li>
+        <li>{{ icon('check','2.2')|safe }}{{ L.free_quote }}</li>
+      </ul>
+    </div>
+    <div class="bigico" aria-hidden="true">{{ icon(k, '1.5')|safe }}</div>
+  </div>
+</div>
+
+<main id="main">
+<section><div class="wrap">
+  <div class="head rv"><p class="kick">{{ L.d_inc_kick }}</p><h2>{{ L.d_inc_h }}</h2></div>
+  <div class="inc">
+    {% for it in D.includes %}<article class="rv"><span class="n">{{ icon('check','2.6')|safe }}</span><div><h3>{{ it[0] }}</h3><p>{{ it[1] }}</p></div></article>
+    {% endfor %}
+  </div>
+</div></section>
+
+<section class="tight-top"><div class="wrap">
+  <div class="head rv"><p class="kick">{{ L.d_pb_kick }}</p><h2>{{ L.d_pb_h }}</h2><p class="lead">{{ L.d_pb_lead }}</p></div>
+  <ul class="pbs rv">{% for p in D.problems %}<li>{{ icon('alert','2')|safe }}<span>{{ p }}</span></li>{% endfor %}</ul>
+</div></section>
+
+<section class="tight-top"><div class="wrap">
+  <div class="head rv"><p class="kick">{{ L.d_use_kick }}</p><h2>{{ L.d_use_h }}</h2></div>
+  <div class="aud">
+    {% for u in D.uses %}<article class="au rv"><div class="ico">{{ icon(u[0])|safe }}</div><h3>{{ u[1] }}</h3><p>{{ u[2] }}</p></article>
+    {% endfor %}
+  </div>
+</div></section>
+
+<section id="methode" class="tight-top"><div class="wrap">
+  <div class="head rv"><p class="kick">{{ L.d_steps_kick }}</p><h2>{{ L.d_steps_h }}</h2></div>
+  <ol class="steps rv" style="--n:{{ D.steps|length }}">{% for s in D.steps %}<li><b>{{ s[0] }}</b><span>{{ s[1] }}</span></li>{% endfor %}</ol>
+</div></section>
+
+<section class="band" id="astuces"><div class="wrap">
+  <div class="head rv"><p class="kick">{{ L.d_tips_kick }}</p><h2>{{ L.d_tips_h }}</h2></div>
+  <ul class="tipgrid">{% for t in D.tips %}<li class="rv">{{ icon('bulb','2')|safe }}<span>{{ t }}</span></li>{% endfor %}</ul>
+</div></section>
+
+<section><div class="wrap">
+  <div class="two eq">
+    <div class="rv">
+      <div class="head" style="margin-bottom:1.2rem"><p class="kick">{{ L.free_quote }}</p><h2>{{ L.d_prep_h }}</h2></div>
+      <div class="box"><ul class="checklist">{% for p in D.prepare %}<li>{{ icon('check','2.4')|safe }}<span>{{ p }}</span></li>{% endfor %}</ul></div>
+    </div>
+    <div class="rv" id="faq">
+      <div class="head" style="margin-bottom:1.2rem"><p class="kick">{{ L.faq_kick }}</p><h2>{{ L.d_faq_h }}</h2></div>
+      <div class="box">{% for q in D.faq %}<details><summary>{{ q[0] }}</summary><p>{{ q[1] }}</p></details>{% endfor %}</div>
+    </div>
+  </div>
+</div></section>
+
+{{ m.quote_section(L.d_quote_h, L.d_quote_lead, k) }}
+
+<section class="tight-top"><div class="wrap">
+  <div class="head rv"><p class="kick">{{ L.d_other_kick }}</p><h2>{{ L.d_other_h }}</h2></div>
+  <div class="others rv">
+    {% for o in C.KEYS if o != k %}<a href="{{ C.SLUGS[o] }}.html"><span class="ico">{{ icon(o)|safe }}</span>{{ L.D[o].title }}</a>
+    {% endfor %}
+  </div>
+</div></section>
+
+{{ m.contact_section() }}
+</main>
+{{ m.footer() }}
+</body>
+</html>

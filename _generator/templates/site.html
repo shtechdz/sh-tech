@@ -1,0 +1,108 @@
+{% import 'macros.html' as m with context %}{{ m.head(L.site_title, L.site_desc, ld) }}
+<body class="pg-site" data-t-copied="{{ L.id_copied }}" data-t-link="{{ L.link_copied }}">
+{{ m.topbar() }}
+
+<div class="hero">
+  <div class="wrap heroin">
+    <div>
+      <p class="eyebrow">{{ L.owner }} · {{ L.role }}</p>
+      {% set h = L.h1 or ['Connect.', 'Secure.', 'Maintain.'] %}
+      <h1>{{ h[0] }} <em>{{ h[1] }}</em> {{ h[2] }}</h1>
+      <p class="sub">{{ L.hero_sub }}</p>
+      <div class="ctas">
+        <a class="btn" href="#devis">{{ icon('doc','2.2')|safe }}{{ L.cta_quote }}</a>
+        <a class="btn alt" href="#services">{{ L.hero_cta2 }}</a>
+      </div>
+      <ul class="trust">
+        <li><a href="#contact">{{ icon('shield','2.2')|safe }}{{ L.ae_badge }}</a></li>
+        <li>{{ icon('pin','2.2')|safe }}{{ L.algeria }}</li>
+        <li>{{ icon('check','2.2')|safe }}{{ L.free_quote }}</li>
+      </ul>
+    </div>
+    <svg class="art" viewBox="0 0 400 320" role="img" aria-label="{{ L.art_label }}">
+      <defs>
+        <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b8e6"/><stop offset="1" stop-color="#1553b3"/></linearGradient>
+        <radialGradient id="gH"><stop offset="0" stop-color="#22b8e6" stop-opacity=".45"/><stop offset="1" stop-color="#22b8e6" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="160" r="120" fill="url(#gH)"/>
+      <circle cx="200" cy="160" r="112" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+      <circle cx="200" cy="160" r="70" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
+      <g fill="none" stroke="#22b8e6" stroke-width="2.2" stroke-linecap="round">
+        <path class="flow" d="M200 160 C150 160 120 90 82 78"/><path class="flow" d="M200 160 C250 160 280 90 318 78"/>
+        <path class="flow" d="M200 160 C150 160 120 230 82 242"/><path class="flow" d="M200 160 C250 160 280 230 318 242"/>
+      </g>
+      <path d="M178 124v-14M222 124v-14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <rect x="160" y="124" width="80" height="48" rx="11" fill="url(#gR)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+      <circle cx="180" cy="148" r="4.5" fill="#07264d"/><circle cx="196" cy="148" r="4.5" fill="#07264d"/>
+      <circle class="blink" cx="212" cy="148" r="4.5" fill="#25d366"/><circle cx="226" cy="148" r="4.5" fill="#f5b83d"/>
+      <g stroke="#fff" stroke-width="2.2" stroke-linejoin="round" fill="rgba(255,255,255,.1)"><rect x="48" y="46" width="64" height="42" rx="5"/><path d="M38 96h84l-6 8H44z"/></g>
+      <path d="M58 76l10-10 8 6 14-14" fill="none" stroke="#22b8e6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g stroke="#fff" stroke-width="2.2" stroke-linejoin="round" fill="rgba(255,255,255,.1)"><path d="M288 56h44a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-44z"/><path d="M300 86v12M290 98h22" fill="none" stroke-linecap="round"/></g>
+      <circle cx="306" cy="71" r="8" fill="none" stroke="#22b8e6" stroke-width="2.4"/><circle class="blink" cx="328" cy="64" r="2.6" fill="#ff5a5f"/>
+      <g stroke="#fff" stroke-width="2.2" fill="rgba(255,255,255,.1)"><rect x="50" y="218" width="62" height="16" rx="3.5"/><rect x="50" y="238" width="62" height="16" rx="3.5"/><rect x="50" y="258" width="62" height="16" rx="3.5"/></g>
+      <circle cx="100" cy="226" r="2.8" fill="#f5b83d"/><circle class="blink" cx="100" cy="246" r="2.8" fill="#25d366"/><circle cx="100" cy="266" r="2.8" fill="#25d366"/>
+      <path d="M60 226h22M60 246h22M60 266h22" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M318 214l-30 11v24c0 16 12.5 27 30 33 17.5-6 30-17 30-33v-24z" fill="#f5b83d"/>
+      <path d="m305 251 9 9 17-18" stroke="#07264d" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<main id="main">
+<section id="clients" style="padding-bottom:1.5rem"><div class="wrap">
+  <div class="head rv"><p class="kick">{{ L.aud_kick }}</p><h2>{{ L.aud_h }}</h2><p class="lead">{{ L.aud_lead }}</p></div>
+  <div class="aud">
+    {% for a in L.aud %}<article class="au rv"><div class="ico">{{ icon(a[0])|safe }}</div><h3>{{ a[1] }}</h3><p>{{ a[2] }}</p></article>
+    {% endfor %}
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="head rv"><p class="kick">{{ L.svc_kick }}</p><h2>{{ L.svc_h }}</h2><p class="lead">{{ L.svc_lead }}</p></div>
+  <div class="grid">
+    {% for k in C.KEYS %}{% set D = L.D[k] %}
+    <article class="sv rv" id="{{ C.SLUGS[k] }}">
+      <div class="ico">{{ icon(k, '1.8')|safe }}</div>
+      <h3><a href="{{ C.SLUGS[k] }}.html">{{ D.title }}</a></h3>
+      <p class="alt"><bdi lang="{{ 'en' if L.code == 'fr' else 'fr' }}">{{ D.alt }}</bdi></p>
+      <ul class="ticks">{% for b in D.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+      <div class="acts"><a href="{{ C.SLUGS[k] }}.html">{{ L.more }} <span aria-hidden="true">{{ L.arr }}</span></a><a class="q" href="#devis" data-svc="{{ k }}">{{ L.ask }}</a></div>
+    </article>
+    {% endfor %}
+  </div>
+</div></section>
+
+<section id="methode" class="tight-top"><div class="wrap">
+  <div class="head rv"><p class="kick">{{ L.method_kick }}</p><h2>{{ L.method_h }}</h2><p class="lead">{{ L.method_lead }}</p></div>
+  <ol class="steps rv" style="--n:5">{% for s in L.method %}<li><b>{{ s[0] }}</b><span>{{ s[1] }}</span></li>{% endfor %}</ol>
+</div></section>
+
+<section id="pourquoi" class="band"><div class="wrap">
+  <div class="head rv"><p class="kick">{{ L.why_kick }}</p><h2>{{ L.why_h }}</h2><p class="lead">{{ L.why_lead }}</p></div>
+  <ul class="why">{% for w in L.why %}<li class="rv"><div class="ck">{{ icon(w[0],'2')|safe }}</div><b>{{ w[1] }}</b></li>{% endfor %}</ul>
+</div></section>
+
+<!--
+  RÉALISATIONS / AVIS CLIENTS : à ajouter plus tard avec de vraies photos et de vrais avis uniquement.
+-->
+
+{{ m.quote_section(L.quote_h, L.quote_lead) }}
+
+<section id="astuces" class="tight-top"><div class="wrap">
+  <div class="two eq">
+    <div class="rv">
+      <div class="head" style="margin-bottom:1.2rem"><p class="kick">{{ L.tips_kick }}</p><h2>{{ L.tips_h2 }}</h2></div>
+      <div class="box">{% for t in L.tips %}<details><summary>{{ t[0] }}</summary>{{ t[1]|safe }}</details>{% endfor %}</div>
+    </div>
+    <div class="rv" id="faq">
+      <div class="head" style="margin-bottom:1.2rem"><p class="kick">{{ L.faq_kick }}</p><h2>{{ L.faq_h }}</h2></div>
+      <div class="box">{% for q in L.faq %}<details><summary>{{ q[0] }}</summary><p>{{ q[1] }}</p></details>{% endfor %}</div>
+    </div>
+  </div>
+</div></section>
+
+{{ m.contact_section() }}
+</main>
+{{ m.footer() }}
+</body>
+</html>

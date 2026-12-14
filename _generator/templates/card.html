@@ -1,0 +1,58 @@
+{% import 'macros.html' as m with context %}{{ m.head(L.card_title, L.card_desc, ld, redirect=(L.code == 'fr')) }}
+<body class="pg-card" data-t-copied="{{ L.id_copied }}" data-t-link="{{ L.link_copied }}">
+
+<header class="chero">
+  <div class="ctop">{{ m.langswitch() }}</div>
+  <h1 class="brandpanel"><img src="{{ root }}assets/logo.jpg" alt="SH-TECH – Network &amp; IT Services" width="760" height="233"></h1>
+  <p class="who">{{ L.owner }}</p>
+  <p class="role">{{ L.role }} · {{ L.freelance }}</p>
+  <div class="badges">
+    <a class="pill ok" href="#legal">{{ icon('shield','2.4')|safe }}{{ L.ae_badge }}</a>
+    <span class="pill">{{ icon('pin','2.2')|safe }}{{ L.algeria }}</span>
+  </div>
+  <p class="tag" lang="en">CONNECT · SECURE · MAINTAIN</p>
+</header>
+
+<main>
+  <section class="card" aria-label="{{ L.foot_contact }}">
+    <a class="cta" href="#devis">{{ icon('doc','2.2')|safe }}{{ L.cta_quote }}</a>
+    {{ m.lines() }}
+    {{ m.tiles() }}
+    <div class="duo">
+      {{ m.save_contact() }}
+      <button class="ghost" type="button" id="share" data-text="{{ L.share_text }}" data-url="{{ canonical }}">{{ icon('share','2')|safe }}{{ L.share_card }}</button>
+    </div>
+  </section>
+
+  <section class="card" id="devis">
+    <h2>{{ L.quick }}</h2>
+    {{ m.form('', False) }}
+  </section>
+
+  <section class="card" id="services">
+    <h2>{{ L.services_h }}</h2>
+    <ul class="svc">
+      {% for k in C.KEYS %}<li><a href="{{ C.SLUGS[k] }}.html"><span class="ico">{{ icon(k)|safe }}</span><span><b>{{ L.D[k].title }}</b><small>{{ L.D[k].sub }}</small></span><i aria-hidden="true">{{ L.chev }}</i></a></li>
+      {% endfor %}
+    </ul>
+    <a class="more" href="services.html">{{ L.see_all }} <span aria-hidden="true">{{ L.arr }}</span></a>
+  </section>
+
+  <section class="card" id="astuces">
+    <h2>{{ L.tips_h }}</h2>
+    {% for t in L.tips %}<details><summary>{{ t[0] }}</summary>{{ t[1]|safe }}</details>
+    {% endfor %}
+  </section>
+
+  {{ m.legal() }}
+
+  <footer>
+    <nav aria-label="Liens"><a href="services.html">{{ L.footer_full }}</a>·<a href="#devis">{{ L.footer_quote }}</a>·<a href="{{ root }}SH-TECH.vcf" download="SH-TECH.vcf">{{ L.footer_vcf }}</a></nav>
+    SH-TECH · Network &amp; IT Services · {{ L.algeria }}<br>© <span class="yr">{{ C.YEAR }}</span> {{ L.owner }}
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="{{ root }}assets/app.js?v={{ ver }}" defer></script>
+</body>
+</html>
